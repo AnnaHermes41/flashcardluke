@@ -1,0 +1,172 @@
+/* IMPORTANDO FONTES DO GOOGLE (TEKO PARA O TÍTULO ESPORTIVO E POPPINS PARA OS TEXTOS) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Teko:wght@500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0c0e; /* Preto de fundo de estádio */
+    color: #e2e8f0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+/* CABEÇALHO TEMÁTICO ESPORTIVO */
+.cabecalho {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(180deg, #13151a 0%, #0b0c0e 100%);
+    border-bottom: 3px solid #f1c40f; /* Linha amarela de quadra */
+    margin-bottom: 40px;
+    box-shadow: 0 4px 25px rgba(52, 152, 219, 0.2);
+}
+
+.cabecalho h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #3498db; /* Azul Vôlei */
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(52, 152, 219, 0.4), 0 0 30px rgba(52, 152, 219, 0.2);
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: #a0aec0;
+    margin-top: 10px;
+}
+
+/* ALINHAMENTO DOS CARTÕES */
+main section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ESTRUTURA DO FLASHCARD (PERSPECTIVA 3D) */
+.cartao {
+    background-color: transparent;
+    width: 280px;
+    height: 400px;
+    perspective: 1000px;
+}
+
+.cartao-interno {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Gira o card ao passar o mouse */
+.cartao:hover .cartao-interno {
+    transform: rotateY(180deg);
+}
+
+/* CONFIGURAÇÃO FIXA DE FRENTE E VERSO */
+.cartao-frente, .cartao-verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Esconde o lado oposto durante o giro */
+    -webkit-backface-visibility: hidden;
+    border-radius: 15px;
+    border: 2px solid #3498db; /* Borda Azul ativa o tempo todo */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+}
+
+/* LADO DA FRENTE */
+.cartao-frente {
+    background: linear-gradient(135deg, #13151a 0%, #1f232b 100%);
+}
+
+/* LADO DO VERSO (CORRIGIDO PARA NÃO ESPELHAR TEXTO) */
+.cartao-verso {
+    background: linear-gradient(135deg, #1f232b 0%, #13151a 100%);
+    transform: rotateY(180deg); /* Já começa invertido para desvirar no giro */
+    padding: 0 0 15px 0; /* Sem padding no topo para a imagem encostar na borda */
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* CORREÇÃO PARA A IMAGEM PREENCHER SEM SOBRAR ESPAÇO */
+.cartao-imagem {
+    width: 100%;
+    height: 220px;         /* Altura perfeita para destacar bem os atletas */
+    object-fit: cover;     /* Preenche toda a caixinha cortando as sobras de forma proporcional */
+    object-position: center; /* Garante que o centro da foto (o atleta) fique focado */
+    border-bottom: 2px solid #3498db;
+    display: block;
+}
+
+/* ENQUADRAMENTO DA IMAGEM NO VERSO */
+.cartao-imagem-verso {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;      /* Garante que a imagem inteira do verso apareça sem cortes */
+    object-position: center;  /* Centraliza a imagem do verso */
+    background-color: #13151a; /* Preenche o fundo se a imagem não ocupar tudo */
+    border-bottom: 2px solid #3498db;
+    display: block;
+}
+/* TEXTOS DOS CARTÕES */
+.cartao p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.cartao-frente p {
+    padding: 20px;
+    font-size: 0.95rem;
+    margin: auto 0;
+}
+
+.cartao-verso p {
+    font-size: 0.85rem;
+    color: #f1f5f9;
+    padding: 10px 20px;
+    margin: auto 0; /* Centraliza o texto verticalmente no espaço restante */
+}
+
+/* TÍTULOS DO VERSO (VERDADE / MITO) */
+.cartao-verso p strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cartao-verso p.verdade strong {
+    color: #2ecc71; /* Verde Neon */
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+}
+
+.cartao-verso p.mito strong {
+    color: #e74c3c; /* Vermelho */
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+}
+
+/* DESTACAR OS EMOJIS */
+.emoji {
+    font-size: 1.2rem;
+    vertical-align: middle;
+}
